@@ -53,6 +53,35 @@ exports.chat = (() => {
         $('#chatinput').trigger('focus');
       }, 100);
     },
+    insertMention(text: string, opts: {openChat?: boolean; focus?: boolean} = {}): boolean {
+      if (pad.settings.hideChat) return false;
+      const mention = String(text ?? '').trim();
+      if (!mention) return false;
+
+      if (opts.openChat !== false && !$('#chatbox').hasClass('visible')) {
+        this.show();
+      }
+
+      const $input = $('#chatinput');
+      if (!$input.length) return false;
+
+      const curVal = String($input.val() ?? '');
+      const prefix = curVal && !/\s$/.test(curVal) ? ' ' : '';
+      const newVal = `${curVal}${prefix}${mention} `;
+      $input.val(newVal);
+
+      if (opts.focus !== false) {
+        setTimeout(() => {
+          $input.trigger('focus');
+          const el = $input[0] as HTMLInputElement | HTMLTextAreaElement | undefined;
+          if (el && typeof el.setSelectionRange === 'function') {
+            el.setSelectionRange(newVal.length, newVal.length);
+          }
+        }, 100);
+      }
+
+      return true;
+    },
     // Make chat stick to right hand side of screen
     stickToScreen(fromInitialCall, persistPreference = true) {
       if ($('#options-stickychat').prop('checked')) {
