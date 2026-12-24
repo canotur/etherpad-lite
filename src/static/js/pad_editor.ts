@@ -74,6 +74,11 @@ const padeditor = (() => {
             'fadeInactiveAuthorColors',
             padutils.getCheckbox($('#options-fadeauthorcheck')));
       });
+      padutils.bindCheckboxChange($('#options-authorguttercheck'), () => {
+        pad.setMyViewOption(
+            'authorColorGutter',
+            padutils.getCheckbox($('#options-authorguttercheck')));
+      });
       padutils.bindCheckboxChange($('#options-linenoscheck'), () => {
         pad.setMyViewOption('showLineNumbers', padutils.getCheckbox($('#options-linenoscheck')));
       });
@@ -281,6 +286,10 @@ const padeditor = (() => {
       v = getOption('fadeInactiveAuthorColors', true);
       self.ace.setProperty('fadeInactiveAuthorColors', v);
       padutils.setCheckbox($('#options-fadeauthorcheck'), v);
+
+      v = getOption('authorColorGutter', false);
+      self.ace.setProperty('authorColorGutter', v);
+      padutils.setCheckbox($('#options-authorguttercheck'), v);
 
       // Override from parameters if true
       if (settings.noColors !== false) {

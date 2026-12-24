@@ -298,6 +298,7 @@
   "pad.settings.chatandusers": "Show Chat and Users",
   "pad.settings.colorcheck": "Authorship colors",
   "pad.settings.fadeInactiveAuthorColors": "Fade inactive author colors",
+  "pad.settings.authorColorGutter": "Show authorship colors as line gutter",
   "pad.settings.linenocheck": "Line numbers",
   "pad.settings.rtlcheck": "Read content from right to left?",
   "pad.settings.enforceSettings": "Enforce settings for other users",

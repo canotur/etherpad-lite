@@ -143,6 +143,7 @@ function Ace2Inner(editorInfo, cssManagers) {
   let isStyled = true;
   let fadeInactiveAuthorColors =
       window.clientVars?.padOptions?.fadeInactiveAuthorColors !== false;
+  let authorColorGutter = false;
 
   let console = (DEBUG && window.console);
 
@@ -217,7 +218,9 @@ function Ace2Inner(editorInfo, cssManagers) {
   editorInfo.ace_getAuthorInfos = getAuthorInfos;
 
   const setAuthorStyle = (author, info) => {
-    const authorSelector = getAuthorColorClassSelector(getAuthorClassName(author));
+    const authorClass = getAuthorClassName(author);
+    const authorSelector = getAuthorColorClassSelector(authorClass);
+    const gutterSelector = `#innerdocbody.authorColors.authorColorsGutter > div:has(.${authorClass})`;
 
     const authorStyleSet = hooks.callAll('aceSetAuthorStyle', {
       dynamicCSS: cssManagers.inner,
@@ -235,6 +238,7 @@ function Ace2Inner(editorInfo, cssManagers) {
 
     if (!info) {
       cssManagers.inner.removeSelectorStyle(authorSelector);
+      cssManagers.inner.removeSelectorStyle(gutterSelector);
       cssManagers.parent.removeSelectorStyle(authorSelector);
     } else if (info.bgcolor) {
       let bgcolor = info.bgcolor;
@@ -247,6 +251,14 @@ function Ace2Inner(editorInfo, cssManagers) {
       if (fadeInactiveAuthorColors && (typeof info.fade) === 'number') {
         bgcolor = fadeColor(bgcolor, info.fade);
       }
+      if (authorColorGutter) {
+        cssManagers.inner.removeSelectorStyle(authorSelector);
+        cssManagers.parent.removeSelectorStyle(authorSelector);
+        const gutterStyle = cssManagers.inner.selectorStyle(gutterSelector);
+        gutterStyle['border-left-color'] = bgcolor;
+        return;
+      }
+      cssManagers.inner.removeSelectorStyle(gutterSelector);
       // Clamp the rendered background to a WCAG-AA-compliant shade before
       // picking text colour (issue #7377). Author's stored colour is not
       // mutated — this is purely a viewer-side render adjustment. Opt-out
@@ -694,6 +706,13 @@ function Ace2Inner(editorInfo, cssManagers) {
         // Re-apply styles for every known author so that pre-faded backgrounds
         // refresh immediately when the toggle flips, instead of waiting for the
         // next fade tick (which only fires on join/leave).
+        for (const [author, info] of Object.entries(authorInfos)) {
+          if (info) setAuthorStyle(author, info);
+        }
+      },
+      authorcolorgutter: (value) => {
+        authorColorGutter = `${value}` === 'true';
+        targetBody.classList.toggle('authorColorsGutter', authorColorGutter);
         for (const [author, info] of Object.entries(authorInfos)) {
           if (info) setAuthorStyle(author, info);
         }

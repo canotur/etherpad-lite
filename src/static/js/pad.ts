@@ -237,6 +237,7 @@ const getMyViewOverrides = () => {
       rtlIsTrue: padcookie.getPref('rtlIsTrue'),
       padFontFamily: padcookie.getPref('padFontFamily'),
       fadeInactiveAuthorColors: padcookie.getPref('fadeInactiveAuthorColors'),
+      authorColorGutter: padcookie.getPref('authorColorGutter'),
     },
   };
   if (language == null) delete overrides.lang;
@@ -706,6 +707,7 @@ const pad = {
     $('#options-colorscheck').prop('checked', effectiveOptions.view?.showAuthorColors !== false);
     $('#options-fadeauthorcheck')
         .prop('checked', effectiveOptions.view?.fadeInactiveAuthorColors !== false);
+    $('#options-authorguttercheck').prop('checked', !!effectiveOptions.view?.authorColorGutter);
     $('#options-linenoscheck').prop('checked', effectiveOptions.view?.showLineNumbers !== false);
     $('#options-rtlcheck').prop('checked', !!effectiveOptions.view?.rtlIsTrue);
     $('#viewfontmenu').val(effectiveOptions.view?.padFontFamily || '');

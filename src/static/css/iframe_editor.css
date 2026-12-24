@@ -61,6 +61,16 @@ html.outer-editor, html.inner-editor {
   color: inherit;
 }
 
+#innerdocbody.authorColors.authorColorsGutter > div {
+  border-left: 3px solid transparent;
+  padding-left: 8px;
+  transition: border-left-color 0.15s ease;
+}
+
+#innerdocbody.authorColors.authorColorsGutter [class*="author-"] {
+  background-color: transparent !important;
+}
+
 option {
   text-transform: capitalize;
 }
