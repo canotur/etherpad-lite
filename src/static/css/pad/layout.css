@@ -9,6 +9,7 @@ html, body {
 html.pad, html.pad body {
   overflow: hidden;
   height: 100%;
+  overscroll-behavior: none;
 }
 body {
   display: flex;

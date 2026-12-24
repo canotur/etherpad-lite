@@ -3410,6 +3410,25 @@ function Ace2Inner(editorInfo, cssManagers) {
     // dropdowns on edit bar need to be closed on clicks on both pad inner and pad outer
     $(outerDoc).on('click', hideEditBarDropdowns);
 
+    // Forward wheel events from ace_inner to ace_outer to prevent scroll chaining
+    // and ensure smooth scrolling across nested editor iframes.
+    const handleInnerWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.deltaY === 0) return;
+      const scrollEl = outerDoc.scrollingElement || outerDoc.documentElement;
+      if (!scrollEl) return;
+      const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+      if (maxScroll <= 0) return;
+      const prevScroll = scrollEl.scrollTop;
+      scrollEl.scrollTop += e.deltaY;
+      if (scrollEl.scrollTop !== prevScroll) {
+        e.preventDefault();
+      }
+    };
+    targetDoc.addEventListener('wheel', handleInnerWheel, {passive: false});
+    _teardownActions.push(() => {
+      targetDoc.removeEventListener('wheel', handleInnerWheel);
+    });
+
     // If non-nullish, pasting on a link should be suppressed.
     let suppressPasteOnLink = null;
 
